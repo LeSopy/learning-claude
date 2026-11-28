@@ -88,6 +88,17 @@ Connects Claude to a third-party MCP server (Linear), so Claude can use that ser
 
 ![MCP exercise output](docs/images/05-mcp-output.png)
 
+### 6. `managed_agent.py`: Delegated loop and resumability
+Agent loop runs on Anthropic's ingfrastructure instead of mine. The loop, the sandbox, and
+session state are all delegated, so my code just consumes the event stream as it comes in.
+- **Concepts:** events to watch: `agent.message`, `agent.tool_use`, `session.status_idle`
+- **Setup:** create an environment, an agent, and a session, then open the stream.
+- **Run:** `python managed_agent.py`
+
+
+
+![MCP exercise output](docs/images/06-managed-agent-output.png)
+
 ---
 
 ## Notes & gotchas
