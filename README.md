@@ -13,7 +13,9 @@ Hands-on exercises from the **Claude Platform 101** course. One small, runnable 
 | 2 | Tool use, manual agent loop | `agent.py` | ✅ Done |
 | 3 | Tool use, `@beta_tool` + tool runner | `tool_use.py` | ✅ Done |
 | 4 | Built-in server tools (web search, code execution) | `built_in_tools.py` | ✅ Done |
-| 5 | **MCP (Model Context Protocol)** | `mcp_*.py` _(coming)_ | 🚧 In progress |
+| 5 | **MCP (Model Context Protocol)** | `mcp_servers.py` | ✅ Done |
+| 6 | Managed agent (delegated loop, event stream) | `managed_agent.py` | ✅ Done |
+| 7 | Managed agent: live weather + 3-day forecast | `weather_managed_agent.py` | ✅ Done |
 
 <!-- HOW TO UPDATE: when you finish a chapter, change 🚧 to ✅, and add a new row for the next chapter. -->
 
@@ -98,6 +100,12 @@ session state are all delegated, so my code just consumes the event stream as it
 
 
 ![MCP exercise output](docs/images/06-managed-agent-output.png)
+
+### 7. `weather_managed_agent.py`: Managed agent fetching live weather
+Same delegated pattern as `managed_agent.py`, but the cloud agent is given a toolset and asked for the **current weather plus a 3-day forecast**. Instead of hard-coding returns like `tool_use.py`, the agent fetches real data server-side and streams the answer back.
+- **Concepts:** reusing agent / environment / session + event stream, `agent_toolset_20260401` for live web access, system prompt pinning the output shape
+- **Setup:** location is parameterized via the `WEATHER_LOCATION` env var (defaults to `"Paris, France"`).
+- **Run:** `python weather_managed_agent.py`
 
 ---
 
